@@ -1,0 +1,54 @@
+{
+  "experiment": "main",
+  "seed": 0,
+  "best_epoch": 120,
+  "best_val_crps": 0.12229685865679864,
+  "best_val_loss": 0.10493068769574165,
+  "n_train": 29470,
+  "n_val": 4933,
+  "params": 8037281,
+  "minutes": 29.91,
+  "model_cfg": {
+    "base_ch": 96,
+    "ch_mult": [
+      1,
+      2,
+      4
+    ],
+    "past_hidden": 128,
+    "cond_dim": 128,
+    "emb_dim": 256,
+    "dropout": 0.18082901282149316,
+    "attn_heads": 4,
+    "T": 100,
+    "schedule": "linear",
+    "beta_start": 0.0001,
+    "beta_end": 0.02
+  },
+  "train_cfg": {
+    "lr": 0.000258817021493792,
+    "weight_decay": 0.0001398196140899405,
+    "batch_size": 256,
+    "epochs": 120,
+    "warmup_steps": 500,
+    "grad_clip": 1.0,
+    "ema_decay": 0.999,
+    "eval_every": 5,
+    "patience": 4,
+    "val_days": 1024,
+    "val_scenarios": 20,
+    "val_steps": 25
+  },
+  "excluded_sites": [],
+  "dataset_md5": "e1b03e9cddbab95b1e64ec90b8c86f93",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "numpy": "2.5.5",
+    "os": "Windows-11-10.0.26100-SP0",
+    "cuda": "12.1",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cudnn": 90100
+  },
+  "finished": "2026-12-11T00:58:35"
+}

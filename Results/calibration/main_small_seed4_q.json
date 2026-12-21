@@ -1,0 +1,47 @@
+{
+  "run": "main_small",
+  "seed": 4,
+  "snap_delta": 0.05029296875,
+  "p_capped_cal": 0.32530619156021295,
+  "n_cal_days": 4905,
+  "n_cal_hours": 53153,
+  "q": {
+    "0.8": {
+      "raw": 0.0,
+      "marginal": 0.0,
+      "trajectory": 0.24646124243736267,
+      "normalized": 0.0,
+      "w_min": 0.02,
+      "mondrian": {
+        "Clear": 0.0,
+        "Cloudy": 0.0076593756675720215,
+        "Overcast": 0.026969194412231445
+      }
+    },
+    "0.9": {
+      "raw": 0.0,
+      "marginal": 0.005583435297012329,
+      "trajectory": 0.23831439018249512,
+      "normalized": 0.008905274793505669,
+      "w_min": 0.02,
+      "mondrian": {
+        "Clear": 0.0,
+        "Cloudy": 0.016364693641662598,
+        "Overcast": 0.028398051857948303
+      }
+    },
+    "0.95": {
+      "raw": 0.0,
+      "marginal": 0.022414185106754303,
+      "trajectory": 0.2412441521883011,
+      "normalized": 0.028536420315504074,
+      "w_min": 0.02,
+      "mondrian": {
+        "Clear": 0.0009021162986755371,
+        "Cloudy": 0.02558550238609314,
+        "Overcast": 0.03394174575805664
+      }
+    }
+  },
+  "note": "q in k_c units; fitted on split 'cal' only"
+}

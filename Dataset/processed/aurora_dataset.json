@@ -1,0 +1,164 @@
+{
+  "created": "2026-12-11T00:19:24",
+  "hours": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "zenith_max": 85.0,
+  "clearsky_min": 50.0,
+  "target_exclude_fill": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "use_cloud_features": false,
+  "min_valid_target_hours": 6,
+  "hist_days": 7,
+  "norm_years": [
+    2016,
+    2017
+  ],
+  "regimes": [
+    "Clear",
+    "Cloudy",
+    "Overcast"
+  ],
+  "regime_rule": {
+    "source": "daily_mean_valid_kc",
+    "clear_kc_min": 0.85,
+    "overcast_kc_max": 0.4
+  },
+  "past_features": [
+    "kc",
+    "ghi",
+    "dni",
+    "dhi",
+    "cos_zenith",
+    "valid_past",
+    "filled_past",
+    "temperature",
+    "relative_humidity",
+    "dew_point",
+    "pressure",
+    "wind_speed",
+    "precipitable_water",
+    "aod",
+    "surface_albedo"
+  ],
+  "future_features": [
+    "cos_zenith",
+    "sun_up",
+    "ha_sin",
+    "ha_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "static_features": [
+    "lat",
+    "lon",
+    "elevation_km",
+    "clim_kc_m01",
+    "clim_kc_m02",
+    "clim_kc_m03",
+    "clim_kc_m04",
+    "clim_kc_m05",
+    "clim_kc_m06",
+    "clim_kc_m07",
+    "clim_kc_m08",
+    "clim_kc_m09",
+    "clim_kc_m10",
+    "clim_kc_m11",
+    "clim_kc_m12"
+  ],
+  "weather_columns": {
+    "temperature": "temperature",
+    "relative_humidity": "relative_humidity",
+    "dew_point": "dew_point",
+    "pressure": "pressure",
+    "wind_speed": "wind_speed",
+    "precipitable_water": "precipitable_water",
+    "aod": "aerosol_optical_depth",
+    "surface_albedo": "surface_albedo"
+  },
+  "normalisation": {
+    "past": {
+      "ghi": [
+        0.3156362771987915,
+        0.30547553300857544
+      ],
+      "dni": [
+        0.22530913352966309,
+        0.26741907000541687
+      ],
+      "dhi": [
+        0.1620372235774994,
+        0.1621072143316269
+      ],
+      "temperature": [
+        28.309925079345703,
+        2.0518836975097656
+      ],
+      "relative_humidity": [
+        79.92273712158203,
+        10.438429832458496
+      ],
+      "dew_point": [
+        24.350528717041016,
+        1.3907095193862915
+      ],
+      "pressure": [
+        1012.2070922851562,
+        17.49711036682129
+      ],
+      "wind_speed": [
+        2.0005788803100586,
+        1.4362804889678955
+      ],
+      "precipitable_water": [
+        5.749233722686768,
+        0.8554357886314392
+      ],
+      "aod": [
+        0.15135060250759125,
+        0.10687477141618729
+      ],
+      "surface_albedo": [
+        0.14693710207939148,
+        0.043541070073843
+      ]
+    },
+    "hist": {
+      "fill_value": 0.711946427822113
+    },
+    "static": {
+      "lat": [
+        0.0,
+        10.0
+      ],
+      "lon": [
+        118.0,
+        15.0
+      ],
+      "elevation_km": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "target": "clear-sky index k_c = GHI / clear-sky GHI on day D, masked by m_y"
+}

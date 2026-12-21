@@ -1,0 +1,335 @@
+GenerativeAURORA v2 - calibration  2026-12-12T17:20:14
+run 'base_cvae', seeds [0, 1, 2, 3, 4], K=100, DDIM steps=50, evaluated on 'val'
+
+--- base_cvae seed 0: evaluated on 'val' 4933 days, cal 4905 days, K=100 scenarios, checkpoint epoch 130
+point mass at k_c = 1: 32.5% of cal hours; samples >= 0.8940 set to 1.000 (delta 0.1060, fitted on cal)
+
+nominal 80% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    80.77% [ 80.1- 81.5]       27.8%      0.489      293.6       0.7160
+  raw              85.38% [ 84.8- 86.0]       38.2%      0.506      305.4       0.7165
+  marginal         85.38% [ 84.8- 86.0]       38.2%      0.506      305.4       0.7165
+  mondrian         85.39% [ 84.8- 86.0]       38.2%      0.507      305.5       0.7164
+  normalized       85.38% [ 84.8- 86.0]       38.2%      0.506      305.4       0.7165
+  trajectory       96.97% [ 96.8- 97.2]       80.2%      0.746      456.3       0.7771
+
+nominal 90% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    89.80% [ 89.3- 90.3]       47.8%      0.600      361.9       0.8224
+  raw              91.61% [ 91.2- 92.0]       56.3%      0.609      368.3       0.8203
+  marginal         91.61% [ 91.2- 92.0]       56.3%      0.609      368.3       0.8203
+  mondrian         91.61% [ 91.2- 92.0]       56.3%      0.609      368.3       0.8203
+  normalized       91.61% [ 91.2- 92.0]       56.3%      0.609      368.3       0.8203
+  trajectory       98.71% [ 98.5- 98.9]       90.4%      0.818      503.1       0.8422
+
+nominal 95% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    94.19% [ 93.8- 94.5]       64.6%      0.679      411.7       0.9129
+  raw              94.97% [ 94.7- 95.3]       69.6%      0.684      414.5       0.9099
+  marginal         94.97% [ 94.7- 95.3]       69.6%      0.684      414.5       0.9099
+  mondrian         95.12% [ 94.8- 95.4]       70.3%      0.687      416.4       0.9064
+  normalized       94.97% [ 94.7- 95.3]       69.6%      0.684      414.5       0.9099
+  trajectory       99.41% [ 99.3- 99.5]       95.1%      0.869      537.5       0.8887
+
+valid hours with k_c == 1.000 exactly (capped clear sky): 31.7%; before snapping, 1.6% of all valid hours were raw-90% misses only because the ensemble top stayed just below 1.000
+
+90% coverage by REALISED regime (reporting only):
+method            marginal   mondrian  normalized        raw  trajectory
+group
+regime=Clear     98.150002  98.150002   98.150002  98.150002   99.769997
+regime=Cloudy    89.809998  89.809998   89.809998  89.809998   98.379997
+regime=Overcast  65.000000  65.000000   65.000000  65.000000   94.949997
+90% interval score by realised regime (lower = better):
+method           marginal  mondrian  normalized     raw  trajectory
+group
+regime=Clear       0.4992    0.4992      0.4992  0.4992      0.6832
+regime=Cloudy      0.9401    0.9401      0.9401  0.9401      0.9144
+regime=Overcast    1.6113    1.6113      1.6113  1.6113      1.0276
+days: Clear=1657, Cloudy=3090, Overcast=186
+
+Sensitivity of 'normalized' to the width floor W_MIN (90% level):
+   W_MIN     all   Clear  Cloudy  Overcast    W/m2
+    0.01  91.61%  98.15%  89.81%    65.00%   368.3
+    0.02  91.61%  98.15%  89.81%    65.00%   368.3
+    0.05  91.61%  98.15%  89.81%    65.00%   368.3
+    0.10  91.61%  98.15%  89.81%    65.00%   368.3
+
+90% coverage by REGION, mondrian method (reporting only):
+                       coverage  cov_ci_lo  cov_ci_hi  width_wm2
+group
+region=Java           92.900002      91.88      93.89     316.28
+region=Kalimantan     90.889999      89.83      91.85     397.82
+region=Maluku         91.440002      90.23      92.60     396.92
+region=Nusa_Tenggara  93.000000      91.98      94.01     301.27
+region=Papua          91.209999      90.15      92.19     416.18
+region=Sulawesi       90.980003      89.95      91.92     364.15
+region=Sumatra        90.820000      89.79      91.91     389.82
+q (k_c) per level/method: {"0.8": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2299, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0023}}, "0.9": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.231, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0}}, "0.95": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2357, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.005, "Overcast": 0.0}}}
+
+--- base_cvae seed 1: evaluated on 'val' 4933 days, cal 4905 days, K=100 scenarios, checkpoint epoch 120
+point mass at k_c = 1: 32.5% of cal hours; samples >= 0.8921 set to 1.000 (delta 0.1079, fitted on cal)
+
+nominal 80% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    80.96% [ 80.2- 81.7]       27.8%      0.492      295.5       0.7135
+  raw              85.67% [ 85.1- 86.3]       38.5%      0.510      307.6       0.7140
+  marginal         85.67% [ 85.1- 86.3]       38.5%      0.510      307.6       0.7140
+  mondrian         85.67% [ 85.1- 86.3]       38.5%      0.510      307.6       0.7140
+  normalized       85.67% [ 85.1- 86.3]       38.5%      0.510      307.6       0.7140
+  trajectory       96.95% [ 96.7- 97.2]       80.1%      0.745      455.4       0.7758
+
+nominal 90% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    90.20% [ 89.7- 90.6]       49.5%      0.602      363.6       0.8176
+  raw              91.86% [ 91.5- 92.3]       57.4%      0.612      369.8       0.8167
+  marginal         91.86% [ 91.5- 92.3]       57.4%      0.612      369.8       0.8167
+  mondrian         91.86% [ 91.5- 92.3]       57.4%      0.612      369.8       0.8167
+  normalized       91.86% [ 91.5- 92.3]       57.4%      0.612      369.8       0.8167
+  trajectory       98.66% [ 98.5- 98.8]       90.1%      0.817      502.6       0.8406
+
+nominal 95% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    94.33% [ 94.0- 94.7]       65.3%      0.681      413.2       0.9077
+  raw              95.00% [ 94.7- 95.3]       69.5%      0.685      415.8       0.9054
+  marginal         95.00% [ 94.7- 95.3]       69.5%      0.685      415.8       0.9054
+  mondrian         95.10% [ 94.8- 95.4]       70.0%      0.687      416.9       0.9032
+  normalized       95.00% [ 94.7- 95.3]       69.5%      0.685      415.8       0.9054
+  trajectory       99.42% [ 99.3- 99.5]       95.2%      0.870      538.4       0.8881
+
+valid hours with k_c == 1.000 exactly (capped clear sky): 31.7%; before snapping, 1.5% of all valid hours were raw-90% misses only because the ensemble top stayed just below 1.000
+
+90% coverage by REALISED regime (reporting only):
+method            marginal   mondrian  normalized        raw  trajectory
+group
+regime=Clear     98.260002  98.260002   98.260002  98.260002   99.739998
+regime=Cloudy    90.059998  90.059998   90.059998  90.059998   98.379997
+regime=Overcast  66.779999  66.779999   66.779999  66.779999   93.989998
+90% interval score by realised regime (lower = better):
+method           marginal  mondrian  normalized     raw  trajectory
+group
+regime=Clear       0.5003    0.5003      0.5003  0.5003      0.6832
+regime=Cloudy      0.9340    0.9340      0.9340  0.9340      0.9113
+regime=Overcast    1.6101    1.6101      1.6101  1.6101      1.0368
+days: Clear=1657, Cloudy=3090, Overcast=186
+
+Sensitivity of 'normalized' to the width floor W_MIN (90% level):
+   W_MIN     all   Clear  Cloudy  Overcast    W/m2
+    0.01  91.86%  98.26%  90.06%    66.78%   369.8
+    0.02  91.86%  98.26%  90.06%    66.78%   369.8
+    0.05  91.86%  98.26%  90.06%    66.78%   369.8
+    0.10  91.86%  98.26%  90.06%    66.78%   369.8
+
+90% coverage by REGION, mondrian method (reporting only):
+                       coverage  cov_ci_lo  cov_ci_hi  width_wm2
+group
+region=Java           93.349998      92.33      94.30     319.22
+region=Kalimantan     90.879997      89.82      91.94     399.19
+region=Maluku         91.690002      90.61      92.65     397.16
+region=Nusa_Tenggara  92.839996      91.84      93.85     304.52
+region=Papua          91.470001      90.43      92.54     415.46
+region=Sulawesi       91.180000      90.11      92.11     363.55
+region=Sumatra        91.650002      90.74      92.62     393.88
+q (k_c) per level/method: {"0.8": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2257, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0}}, "0.9": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2272, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0}}, "0.95": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2348, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0021, "Overcast": 0.0156}}}
+
+--- base_cvae seed 2: evaluated on 'val' 4933 days, cal 4905 days, K=100 scenarios, checkpoint epoch 135
+point mass at k_c = 1: 32.5% of cal hours; samples >= 0.8940 set to 1.000 (delta 0.1060, fitted on cal)
+
+nominal 80% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    80.57% [ 79.8- 81.3]       27.3%      0.488      293.0       0.7162
+  raw              85.31% [ 84.7- 86.0]       38.1%      0.506      305.0       0.7160
+  marginal         85.31% [ 84.7- 86.0]       38.1%      0.506      305.0       0.7160
+  mondrian         85.35% [ 84.8- 86.0]       38.1%      0.506      305.1       0.7158
+  normalized       85.31% [ 84.7- 86.0]       38.1%      0.506      305.0       0.7160
+  trajectory       96.82% [ 96.6- 97.0]       79.3%      0.743      454.2       0.7760
+
+nominal 90% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    89.86% [ 89.4- 90.3]       48.1%      0.599      361.3       0.8231
+  raw              91.68% [ 91.3- 92.1]       56.6%      0.609      367.9       0.8220
+  marginal         91.68% [ 91.3- 92.1]       56.6%      0.609      367.9       0.8220
+  mondrian         91.70% [ 91.3- 92.1]       56.7%      0.609      368.0       0.8218
+  normalized       91.68% [ 91.3- 92.1]       56.6%      0.609      367.9       0.8220
+  trajectory       98.62% [ 98.5- 98.8]       89.9%      0.817      502.6       0.8429
+
+nominal 95% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    94.19% [ 93.9- 94.5]       64.7%      0.678      410.9       0.9184
+  raw              94.96% [ 94.6- 95.3]       69.8%      0.683      413.8       0.9158
+  marginal         94.96% [ 94.6- 95.3]       69.8%      0.683      413.8       0.9158
+  mondrian         95.12% [ 94.8- 95.4]       70.6%      0.687      416.2       0.9115
+  normalized       94.96% [ 94.6- 95.3]       69.8%      0.683      413.8       0.9158
+  trajectory       99.34% [ 99.2- 99.4]       94.8%      0.866      535.2       0.8885
+
+valid hours with k_c == 1.000 exactly (capped clear sky): 31.7%; before snapping, 1.6% of all valid hours were raw-90% misses only because the ensemble top stayed just below 1.000
+
+90% coverage by REALISED regime (reporting only):
+method            marginal   mondrian  normalized        raw  trajectory
+group
+regime=Clear     98.110001  98.110001   98.110001  98.110001   99.739998
+regime=Cloudy    89.879997  89.900002   89.879997  89.879997   98.279999
+regime=Overcast  66.199997  66.489998   66.199997  66.199997   94.470001
+90% interval score by realised regime (lower = better):
+method           marginal  mondrian  normalized     raw  trajectory
+group
+regime=Clear       0.5016    0.5016      0.5016  0.5016      0.6833
+regime=Cloudy      0.9412    0.9411      0.9412  0.9412      0.9147
+regime=Overcast    1.6172    1.6141      1.6172  1.6172      1.0385
+days: Clear=1657, Cloudy=3090, Overcast=186
+
+Sensitivity of 'normalized' to the width floor W_MIN (90% level):
+   W_MIN     all   Clear  Cloudy  Overcast    W/m2
+    0.01  91.68%  98.11%  89.88%    66.20%   367.9
+    0.02  91.68%  98.11%  89.88%    66.20%   367.9
+    0.05  91.68%  98.11%  89.88%    66.20%   367.9
+    0.10  91.68%  98.11%  89.88%    66.20%   367.9
+
+90% coverage by REGION, mondrian method (reporting only):
+                       coverage  cov_ci_lo  cov_ci_hi  width_wm2
+group
+region=Java           93.029999      91.85      94.12     315.37
+region=Kalimantan     91.279999      90.23      92.26     399.30
+region=Maluku         91.419998      90.33      92.50     391.90
+region=Nusa_Tenggara  92.660004      91.55      93.71     302.47
+region=Papua          91.220001      90.16      92.27     415.68
+region=Sulawesi       90.860001      89.68      91.80     360.90
+region=Sumatra        91.410004      90.44      92.47     393.91
+q (k_c) per level/method: {"0.8": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2265, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0051}}, "0.9": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2306, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0041}}, "0.95": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2317, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0053, "Overcast": 0.015}}}
+
+--- base_cvae seed 3: evaluated on 'val' 4933 days, cal 4905 days, K=100 scenarios, checkpoint epoch 120
+point mass at k_c = 1: 32.5% of cal hours; samples >= 0.8926 set to 1.000 (delta 0.1074, fitted on cal)
+
+nominal 80% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    81.15% [ 80.5- 81.8]       28.5%      0.493      296.1       0.7131
+  raw              85.81% [ 85.2- 86.4]       39.1%      0.511      308.3       0.7139
+  marginal         85.81% [ 85.2- 86.4]       39.1%      0.511      308.3       0.7139
+  mondrian         85.81% [ 85.2- 86.4]       39.1%      0.511      308.3       0.7138
+  normalized       85.81% [ 85.2- 86.4]       39.1%      0.511      308.3       0.7139
+  trajectory       97.00% [ 96.8- 97.2]       80.6%      0.745      455.5       0.7756
+
+nominal 90% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    90.16% [ 89.7- 90.6]       49.4%      0.604      364.7       0.8168
+  raw              91.80% [ 91.4- 92.2]       57.2%      0.614      370.9       0.8156
+  marginal         91.80% [ 91.4- 92.2]       57.2%      0.614      370.9       0.8156
+  mondrian         91.82% [ 91.4- 92.3]       57.2%      0.614      371.0       0.8153
+  normalized       91.80% [ 91.4- 92.2]       57.2%      0.614      370.9       0.8156
+  trajectory       98.74% [ 98.6- 98.9]       90.7%      0.822      505.8       0.8439
+
+nominal 95% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    94.42% [ 94.1- 94.7]       65.6%      0.684      414.7       0.9065
+  raw              95.15% [ 94.9- 95.4]       70.5%      0.688      417.3       0.9034
+  marginal         95.15% [ 94.9- 95.4]       70.5%      0.688      417.3       0.9034
+  mondrian         95.15% [ 94.9- 95.4]       70.5%      0.688      417.3       0.9033
+  normalized       95.15% [ 94.9- 95.4]       70.5%      0.688      417.3       0.9034
+  trajectory       99.42% [ 99.3- 99.5]       95.2%      0.870      537.7       0.8880
+
+valid hours with k_c == 1.000 exactly (capped clear sky): 31.7%; before snapping, 1.5% of all valid hours were raw-90% misses only because the ensemble top stayed just below 1.000
+
+90% coverage by REALISED regime (reporting only):
+method            marginal   mondrian  normalized        raw  trajectory
+group
+regime=Clear     98.180000  98.180000   98.180000  98.180000   99.739998
+regime=Cloudy    90.110001  90.120003   90.110001  90.110001   98.419998
+regime=Overcast  65.099998  65.339996   65.099998  65.099998   95.290001
+90% interval score by realised regime (lower = better):
+method           marginal  mondrian  normalized     raw  trajectory
+group
+regime=Clear       0.5038    0.5039      0.5038  0.5038      0.6895
+regime=Cloudy      0.9309    0.9307      0.9309  0.9309      0.9138
+regime=Overcast    1.6006    1.5962      1.6006  1.6006      1.0264
+days: Clear=1657, Cloudy=3090, Overcast=186
+
+Sensitivity of 'normalized' to the width floor W_MIN (90% level):
+   W_MIN     all   Clear  Cloudy  Overcast    W/m2
+    0.01  91.80%  98.18%  90.11%    65.10%   370.9
+    0.02  91.80%  98.18%  90.11%    65.10%   370.9
+    0.05  91.80%  98.18%  90.11%    65.10%   370.9
+    0.10  91.80%  98.18%  90.11%    65.10%   370.9
+
+90% coverage by REGION, mondrian method (reporting only):
+                       coverage  cov_ci_lo  cov_ci_hi  width_wm2
+group
+region=Java           93.250000      92.25      94.29     319.26
+region=Kalimantan     91.089996      90.05      92.17     402.37
+region=Maluku         91.540001      90.37      92.62     395.34
+region=Nusa_Tenggara  92.940002      91.92      93.91     307.17
+region=Papua          91.349998      90.31      92.43     418.79
+region=Sulawesi       91.330002      90.25      92.26     365.59
+region=Sumatra        91.230003      90.31      92.26     392.27
+q (k_c) per level/method: {"0.8": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2246, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0008}}, "0.9": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2313, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0053}}, "0.95": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2293, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0011}}}
+
+--- base_cvae seed 4: evaluated on 'val' 4933 days, cal 4905 days, K=100 scenarios, checkpoint epoch 120
+point mass at k_c = 1: 32.5% of cal hours; samples >= 0.8926 set to 1.000 (delta 0.1074, fitted on cal)
+
+nominal 80% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    81.11% [ 80.4- 81.8]       28.9%      0.492      295.6       0.7135
+  raw              85.83% [ 85.3- 86.4]       39.2%      0.510      307.7       0.7138
+  marginal         85.83% [ 85.3- 86.4]       39.2%      0.510      307.7       0.7138
+  mondrian         85.83% [ 85.3- 86.4]       39.2%      0.510      307.7       0.7138
+  normalized       85.83% [ 85.3- 86.4]       39.2%      0.510      307.7       0.7138
+  trajectory       96.97% [ 96.7- 97.2]       80.5%      0.747      457.0       0.7778
+
+nominal 90% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    90.16% [ 89.7- 90.6]       49.0%      0.603      364.2       0.8201
+  raw              91.91% [ 91.5- 92.3]       57.0%      0.613      370.6       0.8187
+  marginal         91.91% [ 91.5- 92.3]       57.0%      0.613      370.6       0.8187
+  mondrian         91.91% [ 91.5- 92.3]       57.0%      0.613      370.6       0.8187
+  normalized       91.91% [ 91.5- 92.3]       57.0%      0.613      370.6       0.8187
+  trajectory       98.67% [ 98.5- 98.8]       90.1%      0.819      504.0       0.8437
+
+nominal 95% interval     coverage [95% CI]        whole-day   width k_c   width W/m2   interval score
+  raw_unsnapped    94.36% [ 94.0- 94.7]       65.5%      0.683      413.9       0.9131
+  raw              95.11% [ 94.8- 95.4]       70.3%      0.687      416.6       0.9104
+  marginal         95.11% [ 94.8- 95.4]       70.3%      0.687      416.6       0.9104
+  mondrian         95.15% [ 94.8- 95.4]       70.6%      0.688      417.1       0.9095
+  normalized       95.11% [ 94.8- 95.4]       70.3%      0.687      416.6       0.9104
+  trajectory       99.43% [ 99.3- 99.5]       95.5%      0.873      540.5       0.8928
+
+valid hours with k_c == 1.000 exactly (capped clear sky): 31.7%; before snapping, 1.6% of all valid hours were raw-90% misses only because the ensemble top stayed just below 1.000
+
+90% coverage by REALISED regime (reporting only):
+method            marginal   mondrian  normalized        raw  trajectory
+group
+regime=Clear     98.150002  98.150002   98.150002  98.150002   99.709999
+regime=Cloudy    90.110001  90.110001   90.110001  90.110001   98.379997
+regime=Overcast  67.879997  67.879997   67.879997  67.879997   94.330002
+90% interval score by realised regime (lower = better):
+method           marginal  mondrian  normalized     raw  trajectory
+group
+regime=Clear       0.5047    0.5047      0.5047  0.5047      0.6854
+regime=Cloudy      0.9350    0.9350      0.9350  0.9350      0.9149
+regime=Overcast    1.6059    1.6059      1.6059  1.6059      1.0386
+days: Clear=1657, Cloudy=3090, Overcast=186
+
+Sensitivity of 'normalized' to the width floor W_MIN (90% level):
+   W_MIN     all   Clear  Cloudy  Overcast    W/m2
+    0.01  91.91%  98.15%  90.11%    67.88%   370.6
+    0.02  91.91%  98.15%  90.11%    67.88%   370.6
+    0.05  91.91%  98.15%  90.11%    67.88%   370.6
+    0.10  91.91%  98.15%  90.11%    67.88%   370.6
+
+90% coverage by REGION, mondrian method (reporting only):
+                       coverage  cov_ci_lo  cov_ci_hi  width_wm2
+group
+region=Java           93.180000      92.13      94.26     319.11
+region=Kalimantan     91.029999      89.97      92.09     396.61
+region=Maluku         91.889999      90.86      92.87     399.06
+region=Nusa_Tenggara  92.779999      91.67      93.84     306.50
+region=Papua          91.540001      90.53      92.50     418.77
+region=Sulawesi       91.290001      90.26      92.24     363.60
+region=Sumatra        91.669998      90.75      92.62     395.15
+q (k_c) per level/method: {"0.8": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2276, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0}}, "0.9": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2283, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0, "Overcast": 0.0}}, "0.95": {"raw": 0.0, "marginal": 0.0, "trajectory": 0.2386, "normalized": 0.0, "w_min": 0.02, "mondrian": {"Clear": 0.0, "Cloudy": 0.0014, "Overcast": 0.0}}}
+
+=== across seeds (mean, std) ===
+                      coverage       width_wm2
+                          mean   std      mean   std
+level method
+0.80  marginal       85.599998  0.24    306.80  1.50
+      mondrian       85.610001  0.23    306.86  1.43
+      normalized     85.599998  0.24    306.80  1.50
+      raw            85.599998  0.24    306.80  1.50
+      raw_unsnapped  80.910004  0.24    294.75  1.38
+      trajectory     96.940002  0.07    455.68  1.04
+0.90  marginal       91.769997  0.13    369.49  1.35
+      mondrian       91.779999  0.12    369.54  1.36
+      normalized     91.769997  0.13    369.49  1.35
+      raw            91.769997  0.13    369.49  1.35
+      raw_unsnapped  90.040001  0.19    363.12  1.46
+      trajectory     98.680000  0.05    503.62  1.34
+0.95  marginal       95.040001  0.09    415.59  1.45
+      mondrian       95.129997  0.02    416.80  0.48
+      normalized     95.040001  0.09    415.59  1.45
+      raw            95.040001  0.09    415.59  1.45
+      raw_unsnapped  94.300003  0.11    412.86  1.55
+      trajectory     99.410004  0.04    537.85  1.90

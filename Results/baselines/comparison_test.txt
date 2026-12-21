@@ -1,0 +1,8 @@
+       model params  seeds        CRPS k_c CRPS W/m2 MAE W/m2 energy variogram      CRPSS/CLIM raw cov90 cal cov90 width W/m2 int.score Overcast cov
+  main_small  1.24M      5 0.1313+/-0.0001     77.80   110.04 0.5481   0.05655 0.0822+/-0.0013     86.7%     88.1%      384.1    0.9038        66.9%
+ base_lstmqr  1.07M      5 0.1314+/-0.0002     77.94   110.83 0.5878   0.08496 0.0809+/-0.0017     90.6%     90.6%      395.2    0.8972        68.4%
+base_transqr  0.70M      5 0.1313+/-0.0001     77.76   110.63 0.5870   0.08324 0.0820+/-0.0008     90.5%     90.6%      400.5    0.8964        71.1%
+   base_cvae  1.18M      5 0.1323+/-0.0002     78.28   112.27 0.5511   0.05729 0.0751+/-0.0016     91.3%     91.3%      394.9    0.8845        64.5%
+ base_mcdrop  1.05M      5 0.1343+/-0.0004     79.43   115.10 0.5628   0.06173 0.0611+/-0.0026     90.8%     90.8%      381.5    0.9052        64.8%
+
+raw cov90 = before conformal (after point-mass snap); cal cov90 / width / int.score = mondrian 90%; Overcast cov = realised overcast days.

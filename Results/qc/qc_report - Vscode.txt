@@ -1,0 +1,183 @@
+GenerativeAURORA v2 - quality control    2026-12-16T12:02:15
+raw folder: C:\00. File Pribadi\00. MAGANG GAWIREA\Perbedaan Arstitektur Paper 1\Coding V2\Dataset\raw\himawari
+
+==============================================================================
+1. COMPLETENESS
+==============================================================================
+site-years read: 135 / 135
+all site-years complete, no duplicates, no NaN
+minute stamps: ['0']
+
+==============================================================================
+2. TIME CONVENTION (which instant does each row describe?)
+==============================================================================
+offset = minutes to ADD to the stamped time so the computed sun position
+matches the file's solar zenith angle. 0 = instant at the stamp,
++30 = middle of the hour after the stamp.
+offset distribution over site-years: +0 min: 135
+zenith RMSE at best offset: median 0.12 deg, max 0.19 deg
+
+GHI vs clear-sky timing on satellite-CLEAR hours (|hour angle| 45-75 deg):
+  k_c(PM) - k_c(AM) ~ 0  -> GHI and clear-sky GHI describe the same instant/interval
+  |difference| > 0.05    -> timing mismatch (e.g. averages vs instants): must be
+                            corrected before building the k_c target
+         kc_clear_median  kc_clear_pm_minus_am
+site_id
+ID_AMI               1.0                   0.0
+ID_AMQ               1.0                   NaN
+ID_BDG               1.0                   0.0
+ID_BJM               1.0                   0.0
+ID_BMU               1.0                   0.0
+ID_BNA               NaN                   NaN
+ID_BPN               1.0                   NaN
+ID_DJJ               1.0                   NaN
+ID_DPS               1.0                   0.0
+ID_JKT               1.0                   0.0
+ID_KDI               1.0                   0.0
+ID_KOE               1.0                   0.0
+ID_LUV               1.0                   NaN
+ID_MDC               1.0                   0.0
+ID_MDN               1.0                   0.0
+ID_MKQ               1.0                   NaN
+ID_PDG               1.0                   0.0
+ID_PKY               1.0                   0.0
+ID_PLM               NaN                   NaN
+ID_PLW               1.0                   0.0
+ID_PNK               1.0                   0.0
+ID_SMG               1.0                   0.0
+ID_SOQ               1.0                   0.0
+ID_SUB               1.0                   0.0
+ID_TIM               1.0                   NaN
+ID_TTE               1.0                   0.0
+ID_UPG               1.0                   0.0
+  asymmetric sites: none;  inconclusive (too few satellite-Clear hours): 8
+  NOTE: k_c is exactly 1.000 on every Clear hour -> the PSM sets GHI = clear-sky GHI
+  for clear pixels at the SAME instant. Together with the zenith offset of 0 min,
+  this means rows are instantaneous values at the :00 stamp (not hourly means).
+offset by version label: 3.1.1: [0]; unknown: [0]
+
+==============================================================================
+3. PHYSICAL CHECKS (% of daytime hours)
+==============================================================================
+         pct_ghi_above_cs  pct_closure_fail  pct_dhi_above_ghi
+site_id
+ID_AMI                0.0               0.0                0.0
+ID_AMQ                0.0               0.0                0.0
+ID_BDG                0.0               0.0                0.0
+ID_BJM                0.0               0.0                0.0
+ID_BMU                0.0               0.0                0.0
+ID_BNA                0.0               0.0                0.0
+ID_BPN                0.0               0.0                0.0
+ID_DJJ                0.0               0.0                0.0
+ID_DPS                0.0               0.0                0.0
+ID_JKT                0.0               0.0                0.0
+ID_KDI                0.0               0.0                0.0
+ID_KOE                0.0               0.0                0.0
+ID_LUV                0.0               0.0                0.0
+ID_MDC                0.0               0.0                0.0
+ID_MDN                0.0               0.0                0.0
+ID_MKQ                0.0               0.0                0.0
+ID_PDG                0.0               0.0                0.0
+ID_PKY                0.0               0.0                0.0
+ID_PLM                0.0               0.0                0.0
+ID_PLW                0.0               0.0                0.0
+ID_PNK                0.0               0.0                0.0
+ID_SMG                0.0               0.0                0.0
+ID_SOQ                0.0               0.0                0.0
+ID_SUB                0.0               0.0                0.0
+ID_TIM                0.0               0.0                0.0
+ID_TTE                0.0               0.0                0.0
+ID_UPG                0.0               0.0                0.0
+negative GHI values: 0,  GHI>5 W/m2 at night: 0
+
+==============================================================================
+4. NSRDB FLAGS
+==============================================================================
+fill_flag labels (from file headers): 0=N/A, 1=Missing Image, 2=Low Irradiance, 3=Exceeds Clearsky, 4=Missing CLoud Properties, 5=Rayleigh Violation
+cloud_type labels: -15=N/A, 0=Clear, 1=Probably Clear, 2=Fog, 3=Water, 4=Super-Cooled Water, 5=Mixed, 6=Opaque Ice, 7=Cirrus, 8=Overlapping, 9=Overshooting, 10=Unknown, 11=Dust, 12=Smoke
+% of daytime hours gap-filled, per site (mean over years):
+site_id
+ID_AMI    16.96
+ID_AMQ    18.63
+ID_BDG    19.18
+ID_BJM    16.86
+ID_BMU    13.38
+ID_BNA    21.81
+ID_BPN    26.26
+ID_DJJ    21.27
+ID_DPS    19.70
+ID_JKT    16.33
+ID_KDI    19.98
+ID_KOE    10.93
+ID_LUV    17.20
+ID_MDC    26.51
+ID_MDN    19.83
+ID_MKQ    16.45
+ID_PDG    18.31
+ID_PKY    17.20
+ID_PLM    28.06
+ID_PLW    21.50
+ID_PNK    17.91
+ID_SMG    21.91
+ID_SOQ    18.97
+ID_SUB    26.62
+ID_TIM    17.77
+ID_TTE    21.96
+ID_UPG    19.49
+daytime share per fill_flag code (mean over site-years): 0(N/A)=80.3%, 1(Missing Image)=1.7%, 3(Exceeds Clearsky)=15.0%, 5(Rayleigh Violation)=3.0%
+cloud_type codes seen (daytime): ['0', '1', '2', '3', '4', '6', '7', '8', '9']
+
+==============================================================================
+5. VERSION CHECK: is 2020 (v3.1.1, TEST year) consistent with 2016-2019 (unknown)?
+==============================================================================
+For each metric: z = (2020 - mean 2016-19) / std 2016-19 per site.
+|z| <= 3 is normal year-to-year variation; |z| > 3 at many sites suggests a
+processing change in 2020.
+         mean_cs_day  mean_ghi_day  mean_kc_day  kc_q10  kc_q50  kc_q90  kc_clear_median  pct_filled_day  sza_offset_min new_cloud_codes
+site_id
+ID_AMI           0.5           0.1         -0.2    -0.3    -0.2     0.0              0.0            -1.8             0.0
+ID_AMQ          -0.4          -0.5         -0.2    -0.5    -0.8     0.0              0.0            -6.7             0.0
+ID_BDG          -0.2          -0.1         -0.1    -0.5    -0.2     0.0              0.0            -0.2             0.0
+ID_BJM           0.6          -0.8         -0.9    -1.5    -1.2     0.0              0.0            -1.4             0.0
+ID_BMU           1.0           0.4          0.3     0.4     0.8     0.0              0.0            -1.3             0.0
+ID_BNA           0.8          -1.3         -1.0    -0.2    -2.4     0.0              NaN            -2.0             0.0
+ID_BPN           0.8          -0.0         -0.2    -0.6    -0.8     0.6              NaN            -3.9             0.0
+ID_DJJ           1.3           9.2         10.3     4.7     7.2     0.0              0.0            -9.5             0.0
+ID_DPS           0.0           0.6          0.4     0.6     1.3     0.0              0.0            -2.8             0.0
+ID_JKT           0.4          -0.4         -0.5    -1.1    -0.4     0.0              0.0             0.1             0.0
+ID_KDI          -0.3          -0.9         -0.7    -0.5    -1.4     0.0              0.0            -0.8             0.0
+ID_KOE           1.1           0.0         -0.2    -0.2     0.0     0.0              0.0            -0.3             0.0
+ID_LUV           0.5           0.3          0.3    -0.5    -0.0     0.0              0.0            -2.4             0.0
+ID_MDC           0.6           0.0          0.1    -0.2    -0.1     0.0              0.0            -9.4             0.0
+ID_MDN           0.6          -2.7         -1.6    -2.2    -2.6     0.0              0.0            -2.3             0.0
+ID_MKQ          -0.5          -0.1          0.3     0.0    -0.6     0.0              0.0            -3.0             0.0
+ID_PDG           0.4           1.7          1.6     0.8     0.7     0.0              0.0            -1.1             0.0
+ID_PKY           0.8           1.8          0.4     0.3     0.1     0.0              0.0            -2.8             0.0
+ID_PLM           0.7          -2.9         -1.3    -1.2    -2.6     0.9              NaN            -2.2             0.0
+ID_PLW           0.6          -0.0         -0.1    -0.0    -1.0     0.6              NaN             2.4             0.0
+ID_PNK           1.0          -0.6         -1.2    -1.5    -1.9     0.0              0.0            -0.5             0.0
+ID_SMG           0.8           0.0         -0.1    -0.0    -0.2     0.0              0.0            -1.2             0.0
+ID_SOQ           1.0           1.0          0.9     0.2    -0.1     0.0              NaN            -2.1             0.0
+ID_SUB           0.7           0.2         -0.0    -0.4    -0.0     0.0              0.0            -2.2             0.0
+ID_TIM           0.5           1.4          0.7     1.3    -0.4     0.0              0.0            -3.8             0.0
+ID_TTE           2.9           0.4          0.4    -0.1     0.3     0.0              0.0            -8.5             0.0
+ID_UPG           0.5          -0.2         -0.3    -0.2    -0.2     0.0              0.0            -0.9             0.0
+
+Note: z uses only 4 reference years, so it is a screening tool, not proof.
+Header comparison (metadata fields and column count, excluding location fields):
+  2016-2019: 1 distinct header(s), columns [31]
+  2020     : 1 distinct header(s), columns [31]
+  fields only in 2020: none
+  fields only in 2016-2019: none
+
+sites with |z|>3 in clear-sky GHI, GHI, mean k_c, k_c q10 or q50: 1 / 27
+SCREENING RESULT: no systematic 2020 shift found -> 'unknown' is consistent with missing metadata. Provisional: confirm with NREL (nsrdb@nlr.gov) before submission.
+
+==============================================================================
+6. OUTPUT
+==============================================================================
+combined dataset : C:\00. File Pribadi\00. MAGANG GAWIREA\Perbedaan Arstitektur Paper 1\Coding V2\Dataset\processed\himawari_qc.parquet  (1,183,896 rows, 27 sites)
+  qc_any flagged : 19.66% of daytime hours (kept, flagged; script 4 decides)
+site metadata    : C:\00. File Pribadi\00. MAGANG GAWIREA\Perbedaan Arstitektur Paper 1\Coding V2\Dataset\metadata\site_meta.csv
+same pixel in every year for all sites
+per site-year summary: C:\00. File Pribadi\00. MAGANG GAWIREA\Perbedaan Arstitektur Paper 1\Coding V2\Results\qc\qc_summary.csv

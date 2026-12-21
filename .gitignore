@@ -1,0 +1,46 @@
+
+# ==================================================
+# GENERATIVE AURORA V2
+# GitHub storage policy
+# ==================================================
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Personal training utility
+6_train_resume.py
+
+# Local archive
+Coding.zip
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# ==================================================
+# RAW NSRDB HIMAWARI DATA
+# Per README: raw data is downloaded separately
+# ==================================================
+Dataset/raw/
+
+# ==================================================
+# MODEL CHECKPOINT WEIGHTS
+# Retain JSON summaries and CSV training logs
+# ==================================================
+Checkpoints/*.pt
+Checkpoints/**/*.pt
+
+# ==================================================
+# LARGE FORECAST SCENARIOS
+# Retain calibration/evaluation/final results
+# ==================================================
+Results/scenarios/
+
+# ==================================================
+# Temporary operating system files
+# ==================================================
+.DS_Store
+Thumbs.db

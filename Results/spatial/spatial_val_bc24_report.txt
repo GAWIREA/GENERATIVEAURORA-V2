@@ -1,0 +1,101 @@
+GenerativeAURORA v2 - leave-one-region-out (val_bc24; GenerativeAURORA base_ch 24, in-domain = main_small)  2026-12-13T07:00:45
+seeds: [0, 1, 2]; calibration fitted on the 6 TRAINING regions only
+settings: indomain = trained with all regions; local = region never seen, own satellite climatology; zeroshot = region never seen, climatology replaced by training-site average
+
+--- held-out region: Java
+                           crps_kc  crps_wm2  crpss_vs_CLIM  energy  variogram    cov90  width_wm2  int_score
+model            setting
+GenerativeAURORA indomain   0.0913   54.1392         0.2348  0.3901     0.0450  91.2001   288.6996     0.6846
+                 local      0.0978   57.9067         0.1802  0.4129     0.0484  90.8425   317.1646     0.7501
+                 zeroshot   0.0979   57.9751         0.1794  0.4128     0.0482  90.9690   316.5866     0.7492
+TransformerQR    local      0.1006   59.7045         0.1565  0.4427     0.0622  93.5985   350.8495     0.7295
+                 zeroshot   0.1005   59.6050         0.1573  0.4421     0.0626  93.8688   353.3242     0.7275
+CLIM             -          0.1193   67.4647         0.0000  0.5150     0.0671      NaN        NaN        NaN
+
+--- held-out region: Kalimantan
+                           crps_kc  crps_wm2  crpss_vs_CLIM  energy  variogram    cov90  width_wm2  int_score
+model            setting
+GenerativeAURORA indomain   0.1320   77.1828         0.0745  0.5468     0.0525  90.1025   396.6608     0.8850
+                 local      0.1390   81.2748         0.0251  0.5697     0.0555  82.2878   359.8053     1.0230
+                 zeroshot   0.1392   81.3673         0.0237  0.5704     0.0555  82.1170   359.5018     1.0265
+TransformerQR    local      0.1355   79.2066         0.0496  0.6028     0.0888  87.9863   385.1160     0.9481
+                 zeroshot   0.1356   79.2364         0.0492  0.6031     0.0887  87.8280   384.5585     0.9493
+CLIM             -          0.1426   82.2915         0.0000  0.5871     0.0574      NaN        NaN        NaN
+
+--- held-out region: Maluku
+                           crps_kc  crps_wm2  crpss_vs_CLIM  energy  variogram    cov90  width_wm2  int_score
+model            setting
+GenerativeAURORA indomain   0.1280   76.1250         0.1321  0.5277     0.0511  90.6788   385.8317     0.8410
+                 local      0.1339   79.3989         0.0917  0.5472     0.0524  88.4879   379.3496     0.8808
+                 zeroshot   0.1336   79.1496         0.0941  0.5465     0.0524  88.7031   381.1277     0.8760
+TransformerQR    local      0.1326   78.3992         0.1004  0.5826     0.0853  92.1192   415.6219     0.8586
+                 zeroshot   0.1327   78.4006         0.1000  0.5831     0.0851  92.1302   415.5748     0.8584
+CLIM             -          0.1474   86.4180         0.0000  0.5996     0.0588      NaN        NaN        NaN
+
+--- held-out region: Nusa_Tenggara
+                           crps_kc  crps_wm2  crpss_vs_CLIM  energy  variogram    cov90  width_wm2  int_score
+model            setting
+GenerativeAURORA indomain   0.0831   53.1653         0.1874  0.3850     0.0520  92.6698   294.7151     0.6693
+                 local      0.0885   56.6861         0.1348  0.4029     0.0545  87.4868   232.2120     0.8005
+                 zeroshot   0.0879   56.3296         0.1406  0.4024     0.0547  88.5605   243.6732     0.7825
+TransformerQR    local      0.0875   55.8698         0.1448  0.4213     0.0700  91.0109   282.4692     0.7543
+                 zeroshot   0.0873   55.7823         0.1463  0.4206     0.0702  91.1751   284.7172     0.7510
+CLIM             -          0.1023   63.5059         0.0000  0.4639     0.0673      NaN        NaN        NaN
+
+--- held-out region: Papua
+                           crps_kc  crps_wm2  crpss_vs_CLIM  energy  variogram    cov90  width_wm2  int_score
+model            setting
+GenerativeAURORA indomain   0.1350   80.0351         0.0873  0.5496     0.0500  90.9803   414.2948     0.8825
+                 local      0.1541   88.8001        -0.0420  0.6184     0.0571  84.2868   373.8539     1.0904
+                 zeroshot   0.1510   87.3975        -0.0210  0.6060     0.0563  85.1377   386.3517     1.0480
+TransformerQR    local      0.1440   83.7650         0.0260  0.6245     0.1028  87.9165   410.0668     0.9803
+                 zeroshot   0.1428   83.3821         0.0346  0.6197     0.1009  88.3734   413.9118     0.9637
+CLIM             -          0.1479   86.9450         0.0000  0.5995     0.0577      NaN        NaN        NaN
+
+--- held-out region: Sulawesi
+                           crps_kc  crps_wm2  crpss_vs_CLIM  energy  variogram    cov90  width_wm2  int_score
+model            setting
+GenerativeAURORA indomain   0.1102   66.4461         0.1666  0.4670     0.0488  90.0359   343.6875     0.8157
+                 local      0.1183   71.3779         0.1048  0.4939     0.0516  90.5489   372.5107     0.8441
+                 zeroshot   0.1184   71.3669         0.1043  0.4942     0.0517  90.7455   375.9154     0.8411
+TransformerQR    local      0.1210   72.1788         0.0846  0.5309     0.0738  89.8350   380.5764     0.8609
+                 zeroshot   0.1210   72.1958         0.0844  0.5311     0.0739  89.8991   381.4294     0.8603
+CLIM             -          0.1322   78.8419         0.0000  0.5527     0.0649      NaN        NaN        NaN
+
+--- held-out region: Sumatra
+                           crps_kc  crps_wm2  crpss_vs_CLIM  energy  variogram    cov90  width_wm2  int_score
+model            setting
+GenerativeAURORA indomain   0.1269   73.1076         0.0693  0.5133     0.0428  89.2303   378.6055     0.8562
+                 local      0.1372   79.5423        -0.0057  0.5447     0.0453  87.6918   374.2968     0.9468
+                 zeroshot   0.1372   79.5879        -0.0060  0.5449     0.0453  87.7003   374.4181     0.9461
+TransformerQR    local      0.1314   75.5147         0.0366  0.5700     0.0800  91.0323   410.5432     0.8812
+                 zeroshot   0.1315   75.5595         0.0359  0.5704     0.0799  90.9941   410.3170     0.8826
+CLIM             -          0.1364   77.1108         0.0000  0.5564     0.0470      NaN        NaN        NaN
+
+seed-to-seed std of CRPS per region (stability):
+model         GenerativeAURORA         TransformerQR
+setting               indomain   local         local
+region
+Java                    0.0005  0.0019        0.0023
+Kalimantan              0.0007  0.0006        0.0006
+Maluku                  0.0002  0.0010        0.0003
+Nusa_Tenggara           0.0006  0.0008        0.0006
+Papua                   0.0002  0.0023        0.0011
+Sulawesi                0.0002  0.0016        0.0027
+Sumatra                 0.0005  0.0027        0.0002
+
+=== MEAN OVER ALL HELD-OUT REGIONS (and seeds) ===
+                           crps_kc  crps_wm2  crpss_vs_CLIM  energy  variogram    cov90  width_wm2  int_score
+model            setting
+GenerativeAURORA indomain   0.1152   68.6002         0.1360  0.4828     0.0489  90.6997   357.4993     0.8049
+                 local      0.1241   73.5695         0.0698  0.5128     0.0521  87.3761   344.1704     0.9051
+                 zeroshot   0.1236   73.3105         0.0736  0.5110     0.0520  87.7047   348.2249     0.8956
+TransformerQR    local      0.1218   72.0912         0.0855  0.5393     0.0804  90.4998   376.4633     0.8590
+                 zeroshot   0.1216   72.0231         0.0868  0.5386     0.0802  90.6098   377.6904     0.8561
+CLIM             -          0.1326   77.5111         0.0000  0.5535     0.0600      NaN        NaN        NaN
+
+generalisation gap (CRPS, never-seen region vs trained-with-region): +7.61% (range +3.90% to +16.11%)
+cost of having NO local climatology (zeroshot vs local): -0.38%
+GenerativeAURORA vs Transformer-QR in unseen regions, crps_kc: -1.6% better on average, better in 4/21 region-seeds
+GenerativeAURORA vs Transformer-QR in unseen regions, energy: +5.0% better on average, better in 20/21 region-seeds
+GenerativeAURORA vs Transformer-QR in unseen regions, variogram: +34.1% better on average, better in 21/21 region-seeds

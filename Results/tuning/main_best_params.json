@@ -1,0 +1,64 @@
+{
+  "best_params": {
+    "lr": 0.0002857784244364047,
+    "weight_decay": 1.6772904296655347e-06,
+    "dropout": 0.01625188139013607,
+    "base_ch": 64,
+    "schedule": "cosine",
+    "T": 500,
+    "batch_size": 128
+  },
+  "best_val_crps": 0.11941025112622695,
+  "n_trials": 30,
+  "requested_n_trials": 30,
+  "tune_epochs": 120,
+  "search_space": {
+    "lr": [
+      "loguniform",
+      5e-05,
+      0.001
+    ],
+    "weight_decay": [
+      "loguniform",
+      1e-06,
+      0.001
+    ],
+    "dropout": [
+      "uniform",
+      0.0,
+      0.3
+    ],
+    "base_ch": [
+      "categorical",
+      [
+        32,
+        64,
+        96
+      ]
+    ],
+    "schedule": [
+      "categorical",
+      [
+        "cosine",
+        "linear"
+      ]
+    ],
+    "T": [
+      "categorical",
+      [
+        100,
+        200,
+        500
+      ]
+    ],
+    "batch_size": [
+      "categorical",
+      [
+        128,
+        256
+      ]
+    ]
+  },
+  "selection_split": "val",
+  "sampler": "TPE seed 0; completed trials reconstructed from per-trial summaries"
+}

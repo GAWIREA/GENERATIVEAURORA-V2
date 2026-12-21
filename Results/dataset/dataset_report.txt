@@ -1,0 +1,115 @@
+GenerativeAURORA v2 - dataset construction   2026-12-11T00:18:43
+
+==============================================================================
+1. INPUTS
+==============================================================================
+rows 1,183,896, sites 27
+weather columns used: {'temperature': 'temperature', 'relative_humidity': 'relative_humidity', 'dew_point': 'dew_point', 'pressure': 'pressure', 'wind_speed': 'wind_speed', 'precipitable_water': 'precipitable_water', 'aod': 'aerosol_optical_depth', 'surface_albedo': 'surface_albedo'}
+available parquet columns: ['site_id', 'time', 'year', 'month', 'day', 'hour', 'minute', 'ghi', 'dni', 'dhi', 'clearsky_ghi', 'clearsky_dni', 'clearsky_dhi', 'solar_zenith_angle', 'temperature', 'relative_humidity', 'dew_point', 'pressure', 'wind_speed', 'wind_direction', 'precipitable_water', 'aerosol_optical_depth', 'surface_albedo', 'cloud_type', 'fill_flag', 'qc_ghi_negative', 'qc_ghi_at_night', 'qc_ghi_above_clearsky', 'qc_dhi_above_ghi', 'qc_closure', 'qc_filled', 'qc_any']
+sun-up hours outside 05:00-20:00 window: 0 (must be 0)
+
+==============================================================================
+2. SAMPLES
+==============================================================================
+samples (site-days): 49,189  shape x_past (49189, 16, 15), x_future (49189, 16, 6), x_hist (49189, 7), x_static (49189, 15), y (49189, 16)
+split_main: cal=4905, test=9881, train=29470, val=4933
+split_alt: cal=4908, test=9838, train=19681, unused=9881, val=4881
+target hours excluded by fill flags [1, 2, 4, 5]: 20,416 of 557,012 sun-up hours (3.7%)
+missing days in 7-day history: 0.17% (filled with training mean, flagged in m_hist)
+valid target hours per sample: mean 10.9, min 6, max 12 of 16
+masked (non-target) positions: 31.9% (night + excluded; ignored by loss & metrics)
+k_c target over valid hours: mean 0.726, q10 0.302, q50 0.793, q90 1.000, max 1.000
+
+==============================================================================
+3. REALISED SKY REGIMES (daily mean k_c: Clear >= 0.85, Overcast <= 0.40, day D; evaluation only)
+==============================================================================
+train: Clear=7407 (25.1%), Cloudy=20727 (70.3%), Overcast=1336 (4.5%)
+val  : Clear=1657 (33.6%), Cloudy=3090 (62.6%), Overcast=186 (3.8%)
+cal  : Clear=1717 (35.0%), Cloudy=3026 (61.7%), Overcast=162 (3.3%)
+test : Clear=2829 (28.6%), Cloudy=6675 (67.6%), Overcast=377 (3.8%)
+previous-day proxy agreement 70.5% vs. 'always majority class' 68.1% -> proxy has real skill
+  mean k_c on Clear    days: 0.936
+  mean k_c on Cloudy   days: 0.670
+  mean k_c on Overcast days: 0.319
+
+==============================================================================
+3b. YEAR-BY-YEAR: weather variability or cloud-classification change?
+==============================================================================
+year   thick-cloud hrs  clear hrs  Overcast days  mean k_c  k_c Overcast  k_c q10 (days)
+2016             17.5%      22.4%           4.2%     0.721         0.321           0.492
+2017             18.5%      19.4%           5.2%     0.702         0.319           0.469
+2018             15.1%      26.1%           4.2%     0.736         0.320           0.494
+2019             12.7%      31.7%           3.5%     0.755         0.319           0.509
+2020             32.5%      31.9%           3.8%     0.731         0.316           0.491
+2020 vs 2016-19: thick-cloud share z = +6.3, mean k_c z = +0.1
+-> cloud CLASSES shifted but irradiance did not: suspected cloud-classification discontinuity in 2020 (year and version label are confounded). Already handled: cloud features are OFF.
+cloud features in inputs: False
+
+Input variables, daytime mean per year (all sites) and z of 2020 vs 2016-19:
+  ghi                    449.832   438.335   456.612   465.803   454.102   z=+0.1
+  dni                    327.476   303.320   337.055   358.702   347.495   z=+0.7
+  dhi                    224.984   230.369   223.922   218.569   212.869   z=-2.4
+  temperature             29.128    28.651    28.843    29.116    29.036   z=+0.4
+  relative_humidity       76.677    77.482    75.418    73.854    76.526   z=+0.4
+  dew_point               24.461    24.164    23.837    23.705    24.315   z=+0.8
+  pressure              1012.279  1011.936  1011.934  1012.548  1011.839   z=-1.1
+  wind_speed               2.035     2.164     2.259     2.287     2.204   z=+0.2
+  precipitable_water       5.796     5.693     5.441     5.287     5.713   z=+0.7
+  aod                      0.152     0.148     0.172     0.191     0.148   z=-0.9
+  surface_albedo           0.147     0.147     0.147     0.147     0.147   z=-0.2
+
+==============================================================================
+4. SITES AND REGIONS
+==============================================================================
+Java           4 sites, 7,264 samples
+Kalimantan     4 sites, 7,293 samples
+Maluku         3 sites, 5,470 samples
+Nusa_Tenggara  4 sites, 7,294 samples
+Papua          4 sites, 7,295 samples
+Sulawesi       4 sites, 7,289 samples
+Sumatra        4 sites, 7,284 samples
+x_static per site (lat, lon, elev km, mean monthly k_c 2016-18; alt split uses 2016-17):
+  ID_AMI:   -8.58   116.11  0.024  clim k_c 0.768
+  ID_AMQ:   -3.70   128.19  0.093  clim k_c 0.683
+  ID_BDG:   -6.92   107.61  0.699  clim k_c 0.674
+  ID_BJM:   -3.32   114.59  0.008  clim k_c 0.679
+  ID_BMU:   -8.46   118.73  0.014  clim k_c 0.809
+  ID_BNA:    5.54    95.33  0.009  clim k_c 0.707
+  ID_BPN:   -1.26   116.83  0.030  clim k_c 0.667
+  ID_DJJ:   -2.54   140.71  0.164  clim k_c 0.706
+  ID_DPS:   -8.64   115.21  0.032  clim k_c 0.786
+  ID_JKT:   -6.20   106.81  0.009  clim k_c 0.726
+  ID_KDI:   -3.98   122.51  0.011  clim k_c 0.711
+  ID_KOE:  -10.18   123.61  0.108  clim k_c 0.846
+  ID_LUV:   -5.64   132.75  0.013  clim k_c 0.720
+  ID_MDC:    1.48   124.85  0.019  clim k_c 0.722
+  ID_MDN:    3.60    98.67  0.024  clim k_c 0.692
+  ID_MKQ:   -8.50   140.41  0.007  clim k_c 0.724
+  ID_PDG:   -0.94   100.41  0.065  clim k_c 0.695
+  ID_PKY:   -2.20   113.91  0.011  clim k_c 0.700
+  ID_PLM:   -2.98   104.77  0.007  clim k_c 0.670
+  ID_PLW:   -0.90   119.87  0.014  clim k_c 0.725
+  ID_PNK:   -0.02   109.35  0.004  clim k_c 0.690
+  ID_SMG:   -6.96   110.41  0.006  clim k_c 0.769
+  ID_SOQ:   -0.88   131.25  0.005  clim k_c 0.707
+  ID_SUB:   -7.24   112.75  0.006  clim k_c 0.770
+  ID_TIM:   -4.54   136.89  0.028  clim k_c 0.639
+  ID_TTE:    0.80   127.39  0.016  clim k_c 0.697
+  ID_UPG:   -5.14   119.43  0.008  clim k_c 0.738
+
+==============================================================================
+5. LEAKAGE CHECKS
+==============================================================================
+identical past/target k_c because BOTH days are fully clear (k_c capped at 1.0): 2.88%  (expected, not leakage)
+identical past/target k_c on NON-clear days: 0.000%  (must be ~0)
+corr(past k_c, target k_c) on valid hours: 0.275  (day-to-day persistence; ~1.0 would mean leakage)
+x_future contains only: cos_zenith, sun_up, ha_sin, ha_cos, doy_sin, doy_cos  (deterministic sun geometry)
+site ID is not a model input (x_static has coordinates + climatology only)
+climatology: x_static from 2016-18 (main split), x_static_alt from 2016-17 (alt split)
+coordinates use fixed physical scaling: no statistics from any split or region
+
+==============================================================================
+6. OUTPUT
+==============================================================================
+C:\00. File Pribadi\00. MAGANG GAWIREA\Perbedaan Arstitektur Paper 1\Coding V2\Dataset\processed\aurora_dataset.npz  (34.5 MB)
+C:\00. File Pribadi\00. MAGANG GAWIREA\Perbedaan Arstitektur Paper 1\Coding V2\Dataset\processed\aurora_dataset.json

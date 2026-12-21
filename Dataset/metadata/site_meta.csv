@@ -1,0 +1,28 @@
+site_id,ret_lat,ret_lon,elevation_m,tz,n_pixels,name,region,req_lat,req_lon
+ID_AMI,-8.58,116.11,24.0,8.0,1,Mataram,Nusa_Tenggara,-8.583,116.117
+ID_AMQ,-3.7,128.19,93.0,9.0,1,Ambon,Maluku,-3.695,128.181
+ID_BDG,-6.92,107.61,699.0,7.0,1,Bandung,Java,-6.917,107.619
+ID_BJM,-3.32,114.59,8.0,8.0,1,Banjarmasin,Kalimantan,-3.317,114.59
+ID_BMU,-8.46,118.73,14.0,8.0,1,Bima,Nusa_Tenggara,-8.46,118.727
+ID_BNA,5.54,95.33,9.0,7.0,1,Banda Aceh,Sumatra,5.548,95.323
+ID_BPN,-1.26,116.83,30.0,8.0,1,Balikpapan,Kalimantan,-1.268,116.831
+ID_DJJ,-2.54,140.71,164.0,9.0,1,Jayapura,Papua,-2.533,140.717
+ID_DPS,-8.64,115.21,32.0,8.0,1,Denpasar,Nusa_Tenggara,-8.65,115.217
+ID_JKT,-6.2,106.81,9.0,7.0,1,Jakarta,Java,-6.2,106.817
+ID_KDI,-3.98,122.51,11.0,8.0,1,Kendari,Sulawesi,-3.972,122.515
+ID_KOE,-10.18,123.61,108.0,8.0,1,Kupang,Nusa_Tenggara,-10.178,123.607
+ID_LUV,-5.64,132.75,13.0,9.0,1,Tual,Maluku,-5.633,132.75
+ID_MDC,1.48,124.85,19.0,8.0,1,Manado,Sulawesi,1.474,124.842
+ID_MDN,3.6,98.67,24.0,7.0,1,Medan,Sumatra,3.595,98.672
+ID_MKQ,-8.5,140.41,7.0,9.0,1,Merauke,Papua,-8.493,140.401
+ID_PDG,-0.94,100.41,65.0,7.0,1,Padang,Sumatra,-0.947,100.417
+ID_PKY,-2.2,113.91,11.0,7.0,1,Palangka Raya,Kalimantan,-2.208,113.917
+ID_PLM,-2.98,104.77,7.0,7.0,1,Palembang,Sumatra,-2.976,104.775
+ID_PLW,-0.9,119.87,14.0,8.0,1,Palu,Sulawesi,-0.898,119.87
+ID_PNK,-0.02,109.35,4.0,7.0,1,Pontianak,Kalimantan,-0.026,109.343
+ID_SMG,-6.96,110.41,6.0,7.0,1,Semarang,Java,-6.967,110.417
+ID_SOQ,-0.88,131.25,5.0,9.0,1,Sorong,Papua,-0.876,131.255
+ID_SUB,-7.24,112.75,6.0,7.0,1,Surabaya,Java,-7.25,112.75
+ID_TIM,-4.54,136.89,28.0,9.0,1,Timika,Papua,-4.55,136.89
+ID_TTE,0.8,127.39,16.0,9.0,1,Ternate,Maluku,0.79,127.384
+ID_UPG,-5.14,119.43,8.0,8.0,1,Makassar,Sulawesi,-5.147,119.432

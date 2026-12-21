@@ -1,0 +1,28 @@
+site_id,name,region,lat,lon,source
+ID_BNA,Banda Aceh,Sumatra,5.548,95.323,builtin
+ID_MDN,Medan,Sumatra,3.595,98.672,builtin
+ID_PDG,Padang,Sumatra,-0.947,100.417,builtin
+ID_PLM,Palembang,Sumatra,-2.976,104.775,builtin
+ID_JKT,Jakarta,Java,-6.2,106.817,builtin
+ID_BDG,Bandung,Java,-6.917,107.619,builtin
+ID_SMG,Semarang,Java,-6.967,110.417,builtin
+ID_SUB,Surabaya,Java,-7.25,112.75,builtin
+ID_PNK,Pontianak,Kalimantan,-0.026,109.343,builtin
+ID_PKY,Palangka Raya,Kalimantan,-2.208,113.917,builtin
+ID_BJM,Banjarmasin,Kalimantan,-3.317,114.59,builtin
+ID_BPN,Balikpapan,Kalimantan,-1.268,116.831,builtin
+ID_MDC,Manado,Sulawesi,1.474,124.842,builtin
+ID_PLW,Palu,Sulawesi,-0.898,119.87,builtin
+ID_KDI,Kendari,Sulawesi,-3.972,122.515,builtin
+ID_UPG,Makassar,Sulawesi,-5.147,119.432,builtin
+ID_DPS,Denpasar,Nusa_Tenggara,-8.65,115.217,builtin
+ID_AMI,Mataram,Nusa_Tenggara,-8.583,116.117,builtin
+ID_BMU,Bima,Nusa_Tenggara,-8.46,118.727,builtin
+ID_KOE,Kupang,Nusa_Tenggara,-10.178,123.607,builtin
+ID_TTE,Ternate,Maluku,0.79,127.384,builtin
+ID_AMQ,Ambon,Maluku,-3.695,128.181,builtin
+ID_LUV,Tual,Maluku,-5.633,132.75,builtin
+ID_SOQ,Sorong,Papua,-0.876,131.255,builtin
+ID_DJJ,Jayapura,Papua,-2.533,140.717,builtin
+ID_TIM,Timika,Papua,-4.55,136.89,builtin
+ID_MKQ,Merauke,Papua,-8.493,140.401,builtin

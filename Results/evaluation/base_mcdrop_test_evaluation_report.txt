@@ -1,0 +1,163 @@
+GenerativeAURORA v2 - evaluation  2026-12-13T10:01:25
+run 'base_mcdrop', seeds [0, 1, 2, 3, 4], target 'test'
+!! TEST SET: use this only once, for the final tuned models
+
+--- base_mcdrop seed 0 on 'test' (9881 days, K=100, snap delta 0.0923)
+model               CRPS k_c  CRPS W/m2  MAE W/m2  RMSE W/m2   energy  variogram  CRPSS/CLIM  CRPSS/PERS
+GenerativeAURORA      0.1349      79.80    115.45     159.56   0.5651    0.06203       0.057       0.449
+CLIM                  0.1430      82.95    117.70     167.48   0.5966    0.06277       0.000       0.416
+PERS                  0.2449     145.03    145.03     214.25   2.7218    0.10627      -0.713       0.000
+(PERS is a single deterministic profile: its CRPS equals its MAE, its energy score is L1)
+
+skill by group. 'proxy=' = previous-day regime (known at issue time, FAIR);
+'regime=' = realised regime (conditions on the outcome: forecaster's dilemma,
+Lerch et al. 2017 - shown for diagnosis only):
+               group  n_days  crps_kc  crps_wm2  crpss_vs_CLIM  crpss_vs_PERS
+        regime=Clear    2829   0.1020   60.6427         0.1423         0.4011
+       regime=Cloudy    6675   0.1432   84.0629         0.0237         0.4675
+     regime=Overcast     377   0.2314  146.3049         0.0982         0.3821
+         proxy=Clear    2831   0.1105   65.4836         0.1254         0.3444
+        proxy=Cloudy    6674   0.1441   85.1722         0.0335         0.4655
+      proxy=Overcast     376   0.1530   91.4951         0.0395         0.5943
+         region=Java    1463   0.1268   73.9434         0.0498         0.4299
+   region=Kalimantan    1464   0.1489   87.3345         0.0276         0.4728
+       region=Maluku    1098   0.1418   82.6859         0.0793         0.4489
+region=Nusa_Tenggara    1464   0.1105   68.3901         0.0712         0.4252
+        region=Papua    1464   0.1433   85.2384         0.0628         0.4525
+     region=Sulawesi    1464   0.1384   83.3958         0.0671         0.4417
+      region=Sumatra    1464   0.1359   78.0890         0.0483         0.4621
+
+rank/PIT histogram (10 bins, ideal 0.100 each; reliability index 0 = perfect):
+  GenerativeAURORA   0.133 0.075 0.066 0.067 0.075 0.088 0.106 0.128 0.139 0.123   RI=0.258
+  CLIM               0.073 0.098 0.099 0.100 0.095 0.093 0.090 0.087 0.100 0.165   RI=0.130
+3 sites with the lowest skill vs CLIM: ID_TIM (-0.006), ID_PKY (0.009), ID_MDN (0.019)
+
+--- base_mcdrop seed 1 on 'test' (9881 days, K=100, snap delta 0.1001)
+model               CRPS k_c  CRPS W/m2  MAE W/m2  RMSE W/m2   energy  variogram  CRPSS/CLIM  CRPSS/PERS
+GenerativeAURORA      0.1339      79.18    114.89     159.03   0.5614    0.06156       0.064       0.453
+CLIM                  0.1430      82.96    117.68     167.50   0.5966    0.06274       0.000       0.416
+PERS                  0.2449     145.03    145.03     214.25   2.7218    0.10627      -0.712       0.000
+(PERS is a single deterministic profile: its CRPS equals its MAE, its energy score is L1)
+
+skill by group. 'proxy=' = previous-day regime (known at issue time, FAIR);
+'regime=' = realised regime (conditions on the outcome: forecaster's dilemma,
+Lerch et al. 2017 - shown for diagnosis only):
+               group  n_days  crps_kc  crps_wm2  crpss_vs_CLIM  crpss_vs_PERS
+        regime=Clear    2829   0.1007   59.7993         0.1496         0.4085
+       regime=Cloudy    6675   0.1420   83.3242         0.0329         0.4720
+     regime=Overcast     377   0.2359  149.4008         0.0842         0.3703
+         proxy=Clear    2831   0.1082   64.0432         0.1445         0.3584
+        proxy=Cloudy    6674   0.1437   84.8639         0.0366         0.4672
+      proxy=Overcast     376   0.1530   91.4679         0.0405         0.5943
+         region=Java    1463   0.1256   73.1363         0.0577         0.4351
+   region=Kalimantan    1464   0.1486   87.3027         0.0264         0.4737
+       region=Maluku    1098   0.1409   82.2611         0.0843         0.4521
+region=Nusa_Tenggara    1464   0.1090   67.3314         0.0868         0.4333
+        region=Papua    1464   0.1420   84.3289         0.0705         0.4573
+     region=Sulawesi    1464   0.1366   82.4396         0.0791         0.4487
+      region=Sumatra    1464   0.1357   77.9628         0.0522         0.4629
+
+rank/PIT histogram (10 bins, ideal 0.100 each; reliability index 0 = perfect):
+  GenerativeAURORA   0.127 0.076 0.065 0.069 0.076 0.092 0.110 0.130 0.137 0.118   RI=0.246
+  CLIM               0.074 0.097 0.101 0.098 0.097 0.092 0.089 0.089 0.100 0.164   RI=0.130
+3 sites with the lowest skill vs CLIM: ID_TIM (-0.000), ID_PKY (0.016), ID_BJM (0.019)
+
+--- base_mcdrop seed 2 on 'test' (9881 days, K=100, snap delta 0.1001)
+model               CRPS k_c  CRPS W/m2  MAE W/m2  RMSE W/m2   energy  variogram  CRPSS/CLIM  CRPSS/PERS
+GenerativeAURORA      0.1341      79.31    114.95     159.15   0.5622    0.06171       0.062       0.453
+CLIM                  0.1429      82.89    117.49     167.28   0.5962    0.06269       0.000       0.417
+PERS                  0.2449     145.03    145.03     214.25   2.7218    0.10627      -0.714       0.000
+(PERS is a single deterministic profile: its CRPS equals its MAE, its energy score is L1)
+
+skill by group. 'proxy=' = previous-day regime (known at issue time, FAIR);
+'regime=' = realised regime (conditions on the outcome: forecaster's dilemma,
+Lerch et al. 2017 - shown for diagnosis only):
+               group  n_days  crps_kc  crps_wm2  crpss_vs_CLIM  crpss_vs_PERS
+        regime=Clear    2829   0.1009   59.9030         0.1477         0.4074
+       regime=Cloudy    6675   0.1423   83.4984         0.0304         0.4710
+     regime=Overcast     377   0.2352  148.8542         0.0842         0.3721
+         proxy=Clear    2831   0.1086   64.3598         0.1406         0.3561
+        proxy=Cloudy    6674   0.1437   84.8849         0.0351         0.4669
+      proxy=Overcast     376   0.1540   92.0343         0.0373         0.5918
+         region=Java    1463   0.1257   73.1540         0.0600         0.4346
+   region=Kalimantan    1464   0.1492   87.5047         0.0234         0.4718
+       region=Maluku    1098   0.1416   82.6160         0.0807         0.4496
+region=Nusa_Tenggara    1464   0.1093   67.6845         0.0801         0.4315
+        region=Papua    1464   0.1420   84.2938         0.0722         0.4573
+     region=Sulawesi    1464   0.1365   82.3875         0.0771         0.4493
+      region=Sumatra    1464   0.1358   78.0558         0.0474         0.4627
+
+rank/PIT histogram (10 bins, ideal 0.100 each; reliability index 0 = perfect):
+  GenerativeAURORA   0.128 0.073 0.066 0.068 0.076 0.092 0.111 0.132 0.135 0.119   RI=0.250
+  CLIM               0.074 0.097 0.100 0.099 0.096 0.092 0.089 0.088 0.101 0.163   RI=0.129
+3 sites with the lowest skill vs CLIM: ID_TIM (0.006), ID_PKY (0.006), ID_MDN (0.017)
+
+--- base_mcdrop seed 3 on 'test' (9881 days, K=100, snap delta 0.0986)
+model               CRPS k_c  CRPS W/m2  MAE W/m2  RMSE W/m2   energy  variogram  CRPSS/CLIM  CRPSS/PERS
+GenerativeAURORA      0.1343      79.44    115.19     159.29   0.5630    0.06174       0.061       0.452
+CLIM                  0.1430      82.91    117.72     167.45   0.5966    0.06279       0.000       0.416
+PERS                  0.2449     145.03    145.03     214.25   2.7218    0.10627      -0.713       0.000
+(PERS is a single deterministic profile: its CRPS equals its MAE, its energy score is L1)
+
+skill by group. 'proxy=' = previous-day regime (known at issue time, FAIR);
+'regime=' = realised regime (conditions on the outcome: forecaster's dilemma,
+Lerch et al. 2017 - shown for diagnosis only):
+               group  n_days  crps_kc  crps_wm2  crpss_vs_CLIM  crpss_vs_PERS
+        regime=Clear    2829   0.1013   60.1932         0.1452         0.4052
+       regime=Cloudy    6675   0.1425   83.6250         0.0293         0.4702
+     regime=Overcast     377   0.2334  147.9351         0.0880         0.3768
+         proxy=Clear    2831   0.1087   64.4970         0.1383         0.3552
+        proxy=Cloudy    6674   0.1440   85.0446         0.0340         0.4660
+      proxy=Overcast     376   0.1532   91.6605         0.0443         0.5939
+         region=Java    1463   0.1254   73.0747         0.0592         0.4359
+   region=Kalimantan    1464   0.1489   87.3967         0.0263         0.4727
+       region=Maluku    1098   0.1412   82.3880         0.0857         0.4513
+region=Nusa_Tenggara    1464   0.1097   67.9583         0.0767         0.4293
+        region=Papua    1464   0.1422   84.4701         0.0703         0.4565
+     region=Sulawesi    1464   0.1377   83.1156         0.0695         0.4441
+      region=Sumatra    1464   0.1360   78.1428         0.0464         0.4618
+
+rank/PIT histogram (10 bins, ideal 0.100 each; reliability index 0 = perfect):
+  GenerativeAURORA   0.129 0.075 0.065 0.068 0.076 0.089 0.110 0.131 0.137 0.119   RI=0.252
+  CLIM               0.074 0.096 0.101 0.099 0.096 0.091 0.090 0.089 0.100 0.164   RI=0.130
+3 sites with the lowest skill vs CLIM: ID_TIM (0.004), ID_PKY (0.010), ID_MDN (0.015)
+
+--- base_mcdrop seed 4 on 'test' (9881 days, K=100, snap delta 0.0986)
+model               CRPS k_c  CRPS W/m2  MAE W/m2  RMSE W/m2   energy  variogram  CRPSS/CLIM  CRPSS/PERS
+GenerativeAURORA      0.1342      79.43    115.03     159.29   0.5624    0.06162       0.062       0.452
+CLIM                  0.1430      82.93    117.59     167.40   0.5967    0.06273       0.000       0.416
+PERS                  0.2449     145.03    145.03     214.25   2.7218    0.10627      -0.712       0.000
+(PERS is a single deterministic profile: its CRPS equals its MAE, its energy score is L1)
+
+skill by group. 'proxy=' = previous-day regime (known at issue time, FAIR);
+'regime=' = realised regime (conditions on the outcome: forecaster's dilemma,
+Lerch et al. 2017 - shown for diagnosis only):
+               group  n_days  crps_kc  crps_wm2  crpss_vs_CLIM  crpss_vs_PERS
+        regime=Clear    2829   0.1008   59.9613         0.1493         0.4081
+       regime=Cloudy    6675   0.1425   83.6384         0.0297         0.4703
+     regime=Overcast     377   0.2352  149.2883         0.0874         0.3719
+         proxy=Clear    2831   0.1087   64.5761         0.1399         0.3553
+        proxy=Cloudy    6674   0.1439   85.0026         0.0355         0.4665
+      proxy=Overcast     376   0.1532   91.6920         0.0378         0.5938
+         region=Java    1463   0.1260   73.4741         0.0589         0.4335
+   region=Kalimantan    1464   0.1491   87.5441         0.0260         0.4720
+       region=Maluku    1098   0.1402   81.8935         0.0893         0.4548
+region=Nusa_Tenggara    1464   0.1093   67.7208         0.0793         0.4318
+        region=Papua    1464   0.1423   84.5004         0.0696         0.4563
+     region=Sulawesi    1464   0.1372   82.9690         0.0746         0.4464
+      region=Sumatra    1464   0.1363   78.2992         0.0453         0.4606
+
+rank/PIT histogram (10 bins, ideal 0.100 each; reliability index 0 = perfect):
+  GenerativeAURORA   0.130 0.075 0.067 0.067 0.076 0.091 0.109 0.132 0.136 0.119   RI=0.251
+  CLIM               0.074 0.097 0.101 0.098 0.096 0.092 0.089 0.088 0.100 0.165   RI=0.130
+3 sites with the lowest skill vs CLIM: ID_TIM (0.004), ID_PKY (0.017), ID_MDN (0.017)
+
+=== GenerativeAURORA across seeds (mean +/- std) ===
+  crps_kc         0.1343 +/- 0.0004
+  crps_wm2        79.4315 +/- 0.2319
+  mae_wm2         115.1016 +/- 0.2263
+  rmse_wm2        159.2648 +/- 0.2003
+  energy          0.5628 +/- 0.0014
+  variogram       0.0617 +/- 0.0002
+  crpss_vs_CLIM   0.0611 +/- 0.0026
+  crpss_vs_PERS   0.4518 +/- 0.0015

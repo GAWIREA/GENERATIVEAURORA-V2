@@ -1,0 +1,46 @@
+{
+  "experiment": "main",
+  "seed": 1,
+  "best_epoch": 40,
+  "best_val_crps": 0.11755081720765029,
+  "best_val_loss": 0.056810736656188965,
+  "n_train": 25100,
+  "n_val": 4201,
+  "params": 696753,
+  "minutes": 4.07,
+  "model_cfg": {
+    "dropout": 0.01625188139013607,
+    "T": 1
+  },
+  "train_cfg": {
+    "lr": 0.0003,
+    "weight_decay": 1.6772904296655347e-06,
+    "batch_size": 128,
+    "epochs": 300,
+    "warmup_steps": 500,
+    "grad_clip": 1.0,
+    "ema_decay": 0.999,
+    "eval_every": 5,
+    "patience": 8,
+    "val_days": 1024,
+    "val_scenarios": 20,
+    "val_steps": 25
+  },
+  "excluded_sites": [
+    "ID_BJM",
+    "ID_BPN",
+    "ID_PKY",
+    "ID_PNK"
+  ],
+  "dataset_md5": "e1b03e9cddbab95b1e64ec90b8c86f93",
+  "environment": {
+    "python": "3.12.10",
+    "torch": "2.5.1+cu121",
+    "numpy": "2.5.5",
+    "os": "Windows-11-10.0.26100-SP0",
+    "cuda": "12.1",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "cudnn": 90100
+  },
+  "finished": "2026-12-12T20:53:28"
+}
