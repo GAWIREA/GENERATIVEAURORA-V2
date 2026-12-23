@@ -434,9 +434,7 @@ The following large artifacts are maintained outside Git to keep cloning, fetchi
 | Trained checkpoint weights (`*.pt`) | Excluded by `.gitignore`; checkpoint JSON/CSV/TXT metadata remain in Git. | Selected trained model weights needed to reproduce the corresponding run and seed. Preserve the original `Checkpoints/<run>/seedN/` directory structure when restoring them. |
 | Generated scenarios (`Results/scenarios/`) | Excluded by `.gitignore`. | Generated scenario arrays (for example, `.npz` files) used for forecast inspection and downstream evaluation. Restore them to their matching `Results/scenarios/` paths if a script expects local scenario files. |
 
-**Shared Google Drive folder:** `https://drive.google.com/drive/folders/1X2bpqDJJN_cMqWp8iQhiEPpE09sE5ygs`
-
-Replace the placeholder above with the actual shared-folder URL before publishing this README update. Configure access so the intended GAWIREA collaborators can open the folder. Keep the Drive folder organized by artifact type, run name, seed, and split; do not rename files if the scripts rely on their original paths.
+**Shared Google Drive Folder:** 'https://drive.google.com/drive/folders/1X2bpqDJJN_cMqWp8iQhiEPpE09sE5ygs'.
 
 The Drive archive is a companion to this repository, not a substitute for source control. The Git commit records the source code and experiment metadata; the Drive archive stores bulky binary artifacts that are linked to that code/configuration version. When adding or replacing an artifact, record its run name, seed, split, and the matching Git commit (or release) in a small manifest or folder note.
 
