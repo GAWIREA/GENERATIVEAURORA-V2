@@ -5,7 +5,7 @@
 GenerativeAURORA V2 is a research codebase for producing multiple plausible next-day solar-irradiance trajectories rather than a single deterministic forecast. It uses information available up to the previous day, recent irradiance history, site geography and climatology, and deterministic solar geometry for the forecast day. A conditional diffusion model generates an ensemble of clear-sky-index trajectories; a separate conformal-calibration stage adjusts prediction intervals using a held-out calibration split.
 
 > **Research and reproducibility note**  
-> This repository contains the V2 source code, processed dataset artifacts, experiment metadata, and selected evaluation outputs. It does not include the raw NSRDB download archive, trained model-weight files (`.pt`), or the large generated-scenario cache. A full rerun therefore requires the appropriate source data and/or retraining the model. Results should always be interpreted together with the configuration, data split, checkpoint, and frozen protocol used to produce them.
+> This repository contains the V2 source code, the raw NSRDB Himawari CSV data used by the project, processed dataset artifacts, experiment metadata, and selected evaluation outputs. Large trained checkpoint weights (`.pt`) and generated scenario archives are maintained in a separate Google Drive folder so collaborators can access the complete experiment artifacts without making the Git repository unnecessarily large. The Drive location and access notes are documented in [Section 10](#10-repository-contents-and-generated-artifacts). For an exact reproduction, use the checkpoint/scenario files that match the run name, seed, split, and code version.
 
 ---
 
@@ -41,7 +41,10 @@ Use this index to jump directly to the part of the project you need. The descrip
    - [Spatial generalization](#93-spatial-generalization)
    - [Statistical testing](#94-statistical-testing)
    - [Primary temporal-test snapshot](#95-snapshot-of-the-primary-final-temporal-test)
-10. [Repository contents and generated artifacts](#10-repository-contents-and-generated-artifacts) — what is included in GitHub and what remains excluded, such as raw data, model weights, and scenario caches.
+10. [Repository contents and generated artifacts](#10-repository-contents-and-generated-artifacts) — what is committed to GitHub and what is stored separately in Google Drive.
+   - [Files included in Git](#101-files-included-in-this-repository)
+   - [Large artifacts stored in Google Drive](#102-large-artifacts-stored-in-google-drive)
+   - [How Git and Google Drive work together](#103-using-the-repository-and-drive-archive-together)
 
 ### Getting started and reproducibility
 11. [Installation and environment setup](#11-installation-and-environment-setup) — creating a local Python environment, installing dependencies, and configuring NSRDB credentials.
@@ -125,7 +128,7 @@ Use the exact filenames in the repository. The numeric prefixes show the intende
 | Stage | Script | Purpose | Main outputs / role |
 |---:|---|---|---|
 | 1 | `1_config.py` | Central configuration for study sites, regions, years, paths, data splits, seeds, and experiment settings. | Shared configuration and site registry. |
-| 2 | `2_download_himawari.py` | Downloads NSRDB Himawari PSM v3 data for the configured locations and years; records download information. | Raw site/year files and download metadata. |
+| 2 | `2_download_himawari.py` | Downloads NSRDB Himawari PSM v3 data for the configured locations and years; records download information. | Raw site/year CSV files under `Dataset/raw/himawari/` and download metadata. The raw files used for the committed experiment are already included in this repository. |
 | 3 | `3_quality_control.py` | Checks time coverage and physical/data-quality conditions, identifies invalid or filled observations, and summarizes QC results. | `himawari_qc.parquet`, QC summary, and QC report. |
 | 4 | `4_build_dataset.py` | Converts the QC data into site-day samples and creates the model inputs, targets, masks, and train/validation/calibration/test partitions. | `aurora_dataset.npz` and `aurora_dataset.json`. |
 | 5 | `5_model.py` | Defines the V2 conditional diffusion architecture and its encoders and denoising U-Net. | Model definition; this script does not train the model. |
@@ -148,7 +151,7 @@ Use the exact filenames in the repository. The numeric prefixes show the intende
 
 V2 uses hourly solar and meteorological observations from the **National Solar Radiation Database (NSRDB), Himawari PSM v3**, for the 2016–2020 study period.
 
-The QC and dataset reports record 27 sites distributed across seven Indonesian regions:
+The QC and dataset reports record 27 sites distributed across seven Indonesian regions. The raw site/year CSV files used for this V2 dataset are committed under `Dataset/raw/himawari/`, allowing collaborators to inspect the original downloaded inputs and run the quality-control stage without downloading the same archive again:
 
 | Region | Number of sites |
 |---|---:|
@@ -407,27 +410,50 @@ These are experiment-specific results, not universal performance guarantees. In 
 
 ## 10. Repository contents and generated artifacts
 
-The repository is intentionally kept smaller than the complete local experiment workspace.
+The Git repository is the **shared source-and-data record** for the project. It includes the code, raw data used in the reported experiment, processed dataset, metadata, and compact research outputs. Large binary model weights and large generated scenario archives are stored separately in Google Drive and are referenced below.
+
+### 10.1 Files included in this repository
 
 | Path | Contents / status |
 |---|---|
 | `1_config.py` – `13_fix_dataset_metadata.py` | Main source scripts and supporting utilities. |
+| `Dataset/raw/himawari/` | **Included in Git.** Raw NSRDB Himawari PSM v3 site/year CSV files used for the V2 dataset. The recorded QC run contains 135 expected site-year files. |
 | `Dataset/metadata/` | Site registry, site metadata, and download log. |
 | `Dataset/processed/` | Processed dataset snapshot and metadata, including `aurora_dataset.npz`, `aurora_dataset.json`, and `himawari_qc.parquet`. |
-| `Dataset/raw/` | Raw NSRDB downloads; intentionally excluded from Git. Re-download using the configured data-access procedure when required. |
-| `Checkpoints/` | Training summaries and logs are included; binary model weights (`*.pt`) are intentionally excluded. |
-| `Results/` | Selected QC, dataset, tuning, training, calibration, evaluation, baseline, spatial, and final-test reports/tables. |
-| `Results/scenarios/` | Large generated scenario arrays; intentionally excluded from Git. Recreate them using the trained checkpoints and `7_calibrate.py`. |
-| `.venv/` | Local Python environment; intentionally excluded. Create a separate environment on each machine. |
-| `Figures/` and figure-generation script | Not included in this initial repository snapshot. Add reviewed figure assets/scripts separately if they are needed for a later release. |
+| `Checkpoints/` (JSON/CSV/TXT) | Training summaries, run configurations, and training logs are included to make experiment history inspectable. |
+| `Results/` (excluding `Results/scenarios/`) | Selected QC, dataset, tuning, training, calibration, evaluation, baseline, spatial, and final-test reports/tables. |
+| `.venv/` | Local Python environment; intentionally excluded. Each collaborator creates their own environment. |
+| `Figures/` and figure-generation script | Not included in this repository snapshot. They can be added in a later reviewed update if required. |
 
-The processed dataset snapshot is included, but the raw download archive is not. The model weights and generated scenario cache are also not included. Consequently, the repository is suitable for source review and inspection of the committed experiment records, but scenario regeneration and evaluation require the corresponding trained checkpoints (or a new training run).
+### 10.2 Large artifacts stored in Google Drive
+
+The following large artifacts are maintained outside Git to keep cloning, fetching, and reviewing the source repository manageable:
+
+| Artifact | GitHub status | Google Drive contents / purpose |
+|---|---|---|
+| Trained checkpoint weights (`*.pt`) | Excluded by `.gitignore`; checkpoint JSON/CSV/TXT metadata remain in Git. | Selected trained model weights needed to reproduce the corresponding run and seed. Preserve the original `Checkpoints/<run>/seedN/` directory structure when restoring them. |
+| Generated scenarios (`Results/scenarios/`) | Excluded by `.gitignore`. | Generated scenario arrays (for example, `.npz` files) used for forecast inspection and downstream evaluation. Restore them to their matching `Results/scenarios/` paths if a script expects local scenario files. |
+
+**Shared Google Drive folder:** `https://drive.google.com/drive/folders/1X2bpqDJJN_cMqWp8iQhiEPpE09sE5ygs`
+
+Replace the placeholder above with the actual shared-folder URL before publishing this README update. Configure access so the intended GAWIREA collaborators can open the folder. Keep the Drive folder organized by artifact type, run name, seed, and split; do not rename files if the scripts rely on their original paths.
+
+The Drive archive is a companion to this repository, not a substitute for source control. The Git commit records the source code and experiment metadata; the Drive archive stores bulky binary artifacts that are linked to that code/configuration version. When adding or replacing an artifact, record its run name, seed, split, and the matching Git commit (or release) in a small manifest or folder note.
+
+### 10.3 Using the repository and Drive archive together
+
+- **To inspect the research implementation:** clone the Git repository. The raw NSRDB files, processed dataset, source scripts, training logs, metadata, and selected reports are already available in the checkout.
+- **To inspect saved forecast scenarios:** obtain the relevant scenario archive from the shared Drive folder and restore it under the matching `Results/scenarios/` path.
+- **To regenerate scenarios or rerun evaluation using an existing trained model:** obtain the matching checkpoint weights from Drive and restore the original `Checkpoints/<run>/seedN/` paths before running the relevant scripts.
+- **To train a new model from scratch:** the committed raw and processed data are available, but training will create new checkpoint files locally. Do not overwrite the archived final checkpoints unless a new experiment is intentionally being started and documented.
+
+The raw data and processed dataset in Git correspond to the recorded V2 research snapshot. If the data are refreshed or the preprocessing procedure changes, treat the output as a new dataset/experiment version and document the change rather than silently replacing the research inputs.
 
 ---
 
 ## 11. Installation and environment setup
 
-The local `.venv` is not part of the repository. Each collaborator should create their own environment and install dependencies compatible with their operating system and CPU/GPU setup.
+The local `.venv` is not part of the repository. Each collaborator should create their own environment and install dependencies compatible with their operating system and CPU/GPU setup. The raw NSRDB CSV files used by the committed experiment are already present after cloning, so a collaborator does not need to download them again just to run the QC and dataset-building stages.
 
 Example for Windows PowerShell:
 
@@ -465,12 +491,19 @@ Run commands from the repository root, where `1_config.py` is located. The follo
 # 1. Inspect the central configuration
 python 1_config.py
 
-# 2–3. Download and quality-check the source data
-python 2_download_himawari.py
+# 2. Verify the raw source files already included in the repository
+$rawCount = (Get-ChildItem .\Dataset\raw\himawari -Recurse -File -Filter *.csv).Count
+Write-Host "Raw Himawari CSV files found: $rawCount (expected: 135)"
+
+# 2 (optional). Run the downloader only if files are missing/incomplete
+# or if you intentionally need to refresh the source archive.
+# python 2_download_himawari.py
+
+# 3. Run quality control on the committed raw files
 python 3_quality_control.py
 
-# 4. Build the processed site-day dataset
-python 4_build_dataset.py
+# 4. Build the processed site-day dataset only for a deliberate new run
+# python 4_build_dataset.py
 
 # 5. Check the model definition / self-test
 python 5_model.py
@@ -498,8 +531,9 @@ The optional alternative temporal experiment is invoked using the options docume
 - **Do not use the final test split for tuning or calibration.** The primary 2020 test is reserved for final reporting and is marked as opened once in the frozen protocol.
 - **Do not rebuild the processed dataset casually.** `4_build_dataset.py` regenerates `aurora_dataset.npz`; changing configuration, source files, or QC rules can change the samples and invalidate comparability with the saved checkpoints/results. Rebuild only when intentionally starting a new, fully documented experiment.
 - **Do not treat `5_model.py` as a training command.** It defines the architecture and can perform checks; `6_train.py` performs training.
-- **Do not run calibration without the matching trained weights.** The `.pt` weights are not included in this Git repository snapshot.
-- **Keep run names, seeds, parameters, and split definitions consistent** across training, calibration, evaluation, and final analysis.
+- **Before regenerating scenarios or evaluating with an existing trained model, restore the matching `.pt` checkpoint weights from the shared Google Drive folder.** The weights are not included in Git; preserve the `Checkpoints/<run>/seedN/` paths.
+- **Before using previously generated scenario archives, restore the matching files from Google Drive under `Results/scenarios/`.** Keep run, seed, and split names unchanged.
+- **Keep run names, seeds, parameters, and split definitions consistent** across training, calibration, evaluation, and final analysis. Do not mix checkpoints or scenario files from different runs/commits.
 - **Do not rename the numbered scripts without auditing imports and references.** Some scripts import other modules using their filenames.
 
 For collaborators who only need to inspect the committed research record, start with `README.md`, `1_config.py`, `4_build_dataset.py`, `5_model.py`, `Results/dataset/dataset_report.txt`, `Results/final/frozen_protocol.json`, and `Results/final/final_test_report.txt`.
@@ -521,6 +555,7 @@ Before reporting a new result, verify that:
 - [ ] CRPS, trajectory-level scores, coverage, interval width, and regime-specific results are considered together.
 - [ ] Spatial results identify whether they are in-domain, local, or zero-shot.
 - [ ] Code commit, configuration, checkpoint hashes, software versions, and run commands are retained.
+- [ ] The Drive checkpoint/scenario files match the documented run, seed, split, and Git commit; collaborators have permission to access them.
 
 ---
 
@@ -528,7 +563,7 @@ Before reporting a new result, verify that:
 
 If you use GenerativeAURORA in academic work, cite the associated paper/preprint once its bibliographic details are finalized. Until then, retain the repository URL, commit hash, configuration, and experiment protocol used to generate each result.
 
-The project uses solar and meteorological observations from the National Solar Radiation Database (NSRDB). Follow the current NSRDB data-use and citation guidance when publishing results based on these data: [https://nsrdb.nrel.gov/](https://nsrdb.nrel.gov/).
+The project uses solar and meteorological observations from the National Solar Radiation Database (NSRDB), including the Himawari 2016–2020 PSM v3 product. NSRDB describes its data downloads as publicly available at no cost; nevertheless, collaborators should follow the current NSRDB data-use and citation guidance when redistributing or publishing results based on these data: [NSRDB data downloads and product information](https://developer.nlr.gov/docs/solar/nsrdb/) and [NSRDB](https://nsrdb.nlr.gov/). The inclusion of raw data in this private research repository does not remove the need to acknowledge the original data source.
 
 **License and reuse:** No open-source license is included in this repository snapshot. Unless and until the project maintainers add an applicable license and confirm the relevant ownership/permission arrangements, this repository should be treated as research code with reuse, modification, and redistribution subject to maintainer approval. Contact the GAWIREA repository maintainers for permission questions.
 
@@ -545,5 +580,6 @@ For a new collaborator, the following order gives a practical overview without r
 5. `7_calibrate.py` — understand scenario generation and conformal interval calibration.
 6. `8_evaluate.py` and `9_baselines.py` — understand probabilistic metrics and baseline comparisons.
 7. `10_spatial_holdout.py` and `11_final_test.py` — understand spatial generalization and the final statistical evaluation.
+8. Section 10 and the shared Google Drive archive — locate the matching trained checkpoint weights and generated scenario files when you need to reproduce or inspect saved forecasts.
 
 The intended execution order is defined in [Section 3](#3-main-scripts); this reading order is only a guide for understanding the codebase.

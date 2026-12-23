@@ -21,10 +21,10 @@ Coding.zip
 !.env.example
 
 # ==================================================
-# RAW NSRDB HIMAWARI DATA
-# Per README: raw data is downloaded separately
+# RAW HIMAWARI DATA
+# Raw NSRDB Himawari CSV files are included in Git
 # ==================================================
-Dataset/raw/
+ # Dataset/raw/
 
 # ==================================================
 # MODEL CHECKPOINT WEIGHTS

@@ -1,0 +1,24 @@
+Generator: 3.1-v2-output-driven
+Generated: 2026-12-21T23:10:16
+Project root: repository root (folder containing 1_config.py)
+Run: main_small
+Target: test
+Scenario seed/index: 0/0
+
+CREATED Figure_01_Training_History_main_small.png
+CREATED Figure_01_Training_History_main_small.pdf
+CREATED Figure_02_Saved_Scenarios_kc_main_small_seed0_test_row0.png
+CREATED Figure_02_Saved_Scenarios_kc_main_small_seed0_test_row0.pdf
+CREATED Figure_03_Forecast_Skill_By_Proxy_main_small_test.png
+CREATED Figure_03_Forecast_Skill_By_Proxy_main_small_test.pdf
+CREATED Figure_04_Rank_PIT_Histogram_main_small_test.png
+CREATED Figure_04_Rank_PIT_Histogram_main_small_test.pdf
+CREATED Figure_05_Conformal_Calibration_main_small_test.png
+CREATED Figure_05_Conformal_Calibration_main_small_test.pdf
+CREATED Figure_06_Baseline_Comparison_test.png
+CREATED Figure_06_Baseline_Comparison_test.pdf
+CREATED Figure_07_Spatial_Generalization_test_bc24.png
+CREATED Figure_07_Spatial_Generalization_test_bc24.pdf
+
+SOURCE MANIFEST: FIGURE_DATA_SOURCES.md
+No training, forecast generation, calibration, or metric calculation was executed.
